@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पूरी रामायण की कहानी - आसान हिंदी में</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --saffron: #E8751A;
+            --deep-red: #8B1A1A;
+            --gold: #C5961B;
+            --cream: #FFF8EC;
+            --dark-brown: #2C1810;
+            --light-saffron: #FFF0E0;
+            --border-gold: #D4A843;
+            --green-forest: #2D5016;
+            --sky-blue: #1A3A5C;
+            --warm-gray: #5C4A3A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            background: var(--cream);
+            color: var(--dark-brown);
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        /* ===== PDF डाउनलोड बटन ===== */
+        .pdf-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: linear-gradient(135deg, var(--deep-red), var(--saffron));
+            color: #fff;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(139,26,26,0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        .pdf-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(139,26,26,0.5);
+        }
+        .pdf-btn i { font-size: 20px; }
+
+        /* ===== टॉप नेविगेशन ===== */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: linear-gradient(135deg, var(--deep-red), #6B0F0F);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .top-nav a {
+            color: #FFD89B;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .top-nav a:hover, .top-nav a.active {
+            background: rgba(255,216,155,0.2);
+            color: #fff;
+        }
+
+        /* ===== कवर पेज ===== */
+        .cover {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(180deg, #1A0A05 0%, #3D1508 30%, #6B2010 60%, #8B2E15 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+        }
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(ellipse at 50% 20%, rgba(197,150,27,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(232,117,26,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(139,26,26,0.15) 0%, transparent 50%);
+        }
+        .cover-om {
+            font-size: 80px;
+            color: var(--gold);
+            margin-bottom: 10px;
+            position: relative;
+            text-shadow: 0 0 40px rgba(197,150,27,0.4);
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .cover h1 {
+            font-family: 'Yatra One', cursive;
+            font-size: clamp(42px, 8vw, 90px);
+            color: var(--gold);
+            position: relative;
+            text-shadow: 0 4px 30px rgba(197,150,27,0.3);
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+        .cover-subtitle {
+            font-size: clamp(16px, 3vw, 24px);
+            color: #FFD89B;
+            margin-top: 16px;
+            position: relative;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        .cover-divider {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 24px auto;
+            position: relative;
+        }
+        .cover-info {
+            color: #C4956A;
+            font-size: 15px;
+            position: relative;
+            margin-top: 10px;
+        }
+        .cover-ram {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            object-fit: cover;
+            margin: 30px 0 10px;
+            position: relative;
+            box-shadow: 0 0 60px rgba(197,150,27,0.25);
+        }
+        .cover-scroll {
+            position: absolute;
+            bottom: 30px;
+            color: var(--gold);
+            font-size: 14px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* ===== मुख्य कंटेंट ===== */
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===== कांड सेक्शन ===== */
+        .kand-section {
+            margin: 60px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+        .kand-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .kand-header {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .kand-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            opacity: 0.1;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .kand-number {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .kand-header h2 {
+            font-family: 'Yatra One', cursive;
+            font-size: clamp(28px, 5vw, 42px);
+            color: #fff;
+            position: relative;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .kand-header p {
+            color: rgba(255,255,255,0.85);
+            margin-top: 8px;
+            font-size: 15px;
+            position: relative;
+        }
+
+        .kand-1 .kand-header { background: linear-gradient(135deg, #2D5016, #4A7C28); }
+        .kand-2 .kand-header { background: linear-gradient(135deg, #8B1A1A, #C0392B); }
+        .kand-3 .kand-header { background: linear-gradient(135deg, #1A3A5C, #2980B9); }
+        .kand-4 .kand-header { background: linear-gradient(135deg, #6C3483, #A569BD); }
+        .kand-5 .kand-header { background: linear-gradient(135deg, #B7950B, #F4D03F); color: var(--dark-brown); }
+        .kand-5 .kand-header h2 { color: var(--dark-brown); }
+        .kand-5 .kand-header p { color: rgba(44,24,16,0.7); }
+        .kand-5 .kand-number { background: rgba(44,24,16,0.15); color: var(--dark-brown); }
+        .kand-6 .kand-header { background: linear-gradient(135deg, #7B241C, #E74C3C); }
+        .kand-7 .kand-header { background: linear-gradient(135deg, #1B4F72, #2E86C1); }
+
+        /* ===== कहानी पैराग्राफ ===== */
+        .story-text {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 24px;
+            border: 1px solid #F0E6D6;
+            box-shadow: 0 2px 15px rgba(44,24,16,0.05);
+        }
+        .story-text p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        .story-text p:last-child { margin-bottom: 0; }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(232,117,26,0.15) 0%, rgba(197,150,27,0.15) 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--deep-red);
+        }
+
+        .shlok {
+            background: linear-gradient(135deg, #FFF8EC, #FFF0E0);
+            border-left: 4px solid var(--gold);
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            color: var(--warm-gray);
+            font-size: 16px;
+        }
+
+        /* ===== चित्र ===== */
+        .story-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: 2px solid #F0E6D6;
+        }
+        .story-image-caption {
+            text-align: center;
+            font-size: 13px;
+            color: var(--warm-gray);
+            margin-top: -14px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* ===== उदाहरण बॉक्स ===== */
+        .example-box {
+            background: linear-gradient(135deg, #FFF9F0, #FFF3E0);
+            border: 2px dashed var(--saffron);
+            border-radius: 12px;
+            padding: 22px 24px;
+            margin: 24px 0;
+        }
+        .example-box .example-title {
+            font-weight: 700;
+            color: var(--saffron);
+            font-size: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .example-box .example-title i { font-size: 18px; }
+        .example-box ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+        .example-box li {
+            margin-bottom: 6px;
+            font-size: 15.5px;
+        }
+
+        /* ===== सीख बॉक्स ===== */
+        .moral-box {
+            background: linear-gradient(135deg, var(--deep-red), #A51C1C);
+            color: #fff;
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin: 24px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .moral-box::after {
+            content: '\f004';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 80px;
+            opacity: 0.08;
+        }
+        .moral-box h4 {
+            font-size: 17px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .moral-box ul {
+            padding-left: 20px;
+        }
+        .moral-box li {
+            margin-bottom: 5px;
+            opacity: 0.92;
+            font-size: 15px;
+        }
+
+        /* ===== किरदार कार्ड ===== */
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .char-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #F0E6D6;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .char-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        .char-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border: 2px solid var(--gold);
+        }
+        .char-card h4 {
+            font-family: 'Yatra One', cursive;
+            font-size: 18px;
+            color: var(--deep-red);
+            margin-bottom: 6px;
+        }
+        .char-card p {
+            font-size: 13px;
+            color: var(--warm-gray);
+            line-height: 1.6;
+        }
+
+        /* ===== टाइमलाइन ===== */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 24px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--gold), var(--saffron), var(--deep-red));
+            border-radius: 3px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+            padding-left: 20px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 8px;
+            width: 14px;
+            height: 14px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 3px solid var(--cream);
+            box-shadow: 0 0 0 2px var(--gold);
+        }
+        .timeline-item h5 {
+            color: var(--deep-red);
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        .timeline-item p {
+            font-size: 15px;
+            color: var(--warm-gray);
+        }
+
+        /* ===== तथ्य बॉक्स ===== */
+        .fact-box {
+            background: linear-gradient(135deg, #1A3A5C, #245B82);
+            color: #fff;
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin: 24px 0;
+        }
+        .fact-box h4 {
+            color: #7EC8E3;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .fact-box p, .fact-box li {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+        .fact-box ul { padding-left: 20px; }
+        .fact-box li { margin-bottom: 4px; }
+
+        /* ===== फुटर ===== */
+        .footer {
+            background: linear-gradient(135deg, #1A0A05, #3D1508);
+            color: #C4956A;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 60px;
+        }
+        .footer-om { font-size: 40px; color: var(--gold); margin-bottom: 16px; }
+        .footer h3 {
+            font-family: 'Yatra One', cursive;
+            color: var(--gold);
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        .footer p { font-size: 14px; max-width: 500px; margin: 0 auto 8px; line-height: 1.7; }
+        .footer .shlok-final {
+            margin-top: 20px;
+            padding: 16px 24px;
+            border: 1px solid rgba(197,150,27,0.3);
+            border-radius: 10px;
+            font-style: italic;
+            color: #FFD89B;
+            font-size: 16px;
+        }
+
+        /* ===== प्रिंट स्टाइल (PDF के लिए) ===== */
+        @media print {
+            .pdf-btn, .top-nav, .cover-scroll { display: none !important; }
+            .cover { min-height: auto; padding: 60px 20px; }
+            .cover-om { font-size: 50px; animation: none; }
+            .kand-section { 
+                opacity: 1 !important; 
+                transform: none !important;
+                page-break-inside: avoid;
+            }
+            .story-text, .example-box, .moral-box, .fact-box {
+                page-break-inside: avoid;
+            }
+            body { font-size: 14px; }
+            .story-image { height: 200px; }
+            .char-card:hover { transform: none; box-shadow: none; }
+            @page { margin: 1.5cm; }
+        }
+
+        /* ===== रिस्पॉन्सिव ===== */
+        @media (max-width: 600px) {
+            .content { padding: 14px; }
+            .story-text { padding: 20px; }
+            .kand-header { padding: 28px 20px; }
+            .story-image { height: 200px; }
+            .characters-grid { grid-template-columns: 1fr 1fr; }
+            .pdf-btn { bottom: 16px; right: 16px; padding: 12px 20px; font-size: 14px; }
+            .top-nav a { font-size: 12px; padding: 4px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PDF डाउनलोड बटन -->
+<button class="pdf-btn" onclick="window.print()">
+    <i class="fas fa-file-pdf"></i> PDF डाउनलोड करें
+</button>
+
+<!-- नेविगेशन -->
+<nav class="top-nav" id="topNav">
+    <a href="#balkand">बालकांड</a>
+    <a href="#ayodhyakand">अयोध्याकांड</a>
+    <a href="#aranyakand">अरण्यकांड</a>
+    <a href="#kishkindhakand">किष्किंधाकांड</a>
+    <a href="#sundarkand">सुंदरकांड</a>
+    <a href="#yuddhakand">युद्धकांड</a>
+    <a href="#uttarakand">उत्तरकांड</a>
+</nav>
+
+<!-- ===== कवर पेज ===== -->
+<section class="cover">
+    <div class="cover-om">ॐ</div>
+    <img src="https://picsum.photos/seed/ramayana-cover/400/400.jpg" alt="भगवान राम" class="cover-ram">
+    <h1>रामायण</h1>
+    <div class="cover-divider"></div>
+    <p class="cover-subtitle">महर्षि वाल्मीकि द्वारा रचित आदिकाव्य</p>
+    <p class="cover-info">आसान हिंदी में पूरी कहानी | चित्रों और उदाहरणों सहित</p>
+    <div class="cover-scroll">
+        <i class="fas fa-chevron-down"></i> नीचे स्क्रॉल करें
+    </div>
+</section>
+
+<div class="content">
+
+<!-- ===== परिचय ===== -->
+<div class="kand-section visible" style="margin-top:30px;">
+    <div class="story-text">
+        <div class="shlok">
+            "तुलसीदास जी कहते हैं — रामचरितमानस का पाठ करने से सभी मनोकामनाएं पूर्ण होती हैं।"
+        </div>
+        <p><span class="highlight">रामायण</span> भारत का सबसे प्राचीन और महान ग्रंथ है। इसे <span class="highlight">महर्षि वाल्मीकि</span> ने लिखा था। इसमें कुल <span class="highlight">7 कांड</span> (भाग) और लगभग <span class="highlight">24,000 श्लोक</span> हैं। रामायण का अर्थ है — "राम की गति" यानी राम की जीवन यात्रा।</p>
+        <p>यह कहानी केवल एक राजकुमार की कहानी नहीं है — यह <span class="highlight">धर्म, कर्तव्य, प्रेम, बलिदान और विजय</span> की अमर गाथा है। आइए, इसे आसान हिंदी में पूरा पढ़ते हैं।</p>
+    </div>
+
+    <div class="fact-box">
+        <h4><i class="fas fa-lightbulb"></i> रामायण के महत्वपूर्ण तथ्य</h4>
+        <ul>
+            <li>लेखक: महर्षि वाल्मीकि (प्रथम कवि — आदिकवि)</li>
+            <li>काल: लगभग 5000 वर्ष पूर्व (त्रेता युग)</li>
+            <li>श्लोक संख्या: लगभग 24,000</li>
+            <li>कुल कांड: 7 (बालकांड से उत्तरकांड तक)</li>
+            <li>यह दुनिया का सबसे बड़ा महाकाव्य माना जाता है</li>
+        </ul>
+    </div>
+
+    <div class="characters-grid">
+        <div class="char-card">
+            <img src="https://picsum.photos/seed/shri-ram/200/200.jpg" alt="भगवान राम">
+            <h4>भगवान राम</h4>
+            <p>विष्णु के अवतार, धर्म के प्रतीक, मर्यादा पुरुषोत्तम</p>
+        </div>
+        <div class="char-card">
+            <img src="https://picsum.photos/seed/mata-sita/200/200.jpg" alt="माता सीता">
+            <h4>माता सीता</h4>
+            <p>लक्ष्मी का अवतार, राम की पत्नी, तपस्विनी और पतिव्रता</p>
+        </div>
+        <div class="char-card">
+            <img src="https://picsum.photos/seed/hanuman-ji/200/200.jpg" alt="हनुमान जी">
+            <h4>हनुमान जी</h4>
+            <p>रुद्र के अंश, राम के सबसे बड़े भक्त, बल और बुद्धि के सागर</p>
+        </div>
+        <div class="char-card">
+            <img src="https://picsum.photos/seed/lakshman-bhai/200/200.jpg" alt="लक्ष्मण">
+            <h4>लक्ष्मण</h4>
+            <p>राम के छोटे भाई, शेषनाग के अवतार, अनन्य भक्त और वीर योद्धा</p>
+        </div>
+        <div class="char-card">
+            <img src="https://picsum.photos/seed/ravana-dev/200/200.jpg" alt="रावण">
+            <h4>रावण</h4>
+            <p>लंका के राजा, ब्राह्मण, महापंडित, किंतु अहंकारी और अधर्मी</p>
+        </div>
+        <div class="char-card">
+            <img src="https://picsum.photos/seed/bharat-ram/200/200.jpg" alt="भरत">
+            <h4>भरत</h4>
+            <p>राम के भाई, चक्रवर्ती राजा का उदाहरण, राम के चरणों में समर्पित</p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== बालकांड ===== -->
+<section class="kand-section kand-1" id="balkand">
+    <div class="kand-header">
+        <div class="kand-number">१</div>
+        <h2>बालकांड</h2>
+        <p>राम का जन्म और बालपन — अयोध्या में एक दिव्य बालक का आगमन</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/ayodhya-palace/900/400.jpg" alt="अयोध्या नगरी" class="story-image">
+    <p class="story-image-caption">अयोध्या — भगवान राम की जन्मभूमि, सरयू नदी के तट पर बसी दिव्य नगरी</p>
+
+    <div class="story-text">
+        <p>बहुत पुरानी बात है। <span class="highlight">अयोध्या</span> नगरी में <span class="highlight">महाराज दशरथ</span> राज करते थे। वे बहुत धर्मप्राण और शासक कुशल थे, परंतु उन्हें कोई संतान नहीं थी। इससे वे हमेशा दुखी रहते थे।</p>
+        
+        <p>एक दिन दशरथ जी ने अपने कुलगुरु <span class="highlight">श्रृंगी ऋषि</span> से सलाह ली। ऋषि ने <span class="highlight">पुत्रकामेष्टि यज्ञ</span> करने को कहा। यज्ञ के बाद, अग्निदेव ने दशरथ को एक दिव्य खीर दी और कहा कि इसे रानियों को खिलाओ।</p>
+        
+        <p>दशरथ ने खीर तीनों रानियों में बाँटी:</p>
+        
+        <div class="example-box">
+            <div class="example-title"><i class="fas fa-utensils"></i> खीर का वितरण</div>
+            <ul>
+                <li><strong>कौशल्या</strong> (सबसे बड़ी रानी) — आधा हिस्सा → <span class="highlight">राम</span> का जन्म</li>
+                <li><strong>कैकेयी</strong> (दूसरी रानी) — आधा हिस्सा → <span class="highlight">भरत</span> का जन्म</li>
+                <li><strong>सुमित्रा</strong> (तीसरी रानी) — बचा हुआ हिस्सा → <span class="highlight">लक्ष्मण और शत्रुघ्न</span> का जन्म</li>
+            </ul>
+        </div>
+
+        <p>चारों भाई बड़े ही सुंदर, बुद्धिमान और वीर थे। <span class="highlight">राम</span> सबसे बड़े थे और सभी के प्रिय थे। लक्ष्मण हमेशा राम के साथ रहते — जैसे राम सोते तो लक्ष्मण जागते, राम खाते तो लक्ष्मण सेवा करते।</p>
+
+        <div class="shlok">
+            "राम के चरण कमल में लक्ष्मण की नज़र थी, राम जहाँ जाते, लक्ष्मण साथ चलते। यह भाई-प्रेम का अनोखा उदाहरण है।"
+        </div>
+    </div>
+
+    <img src="https://picsum.photos/seed/vishwamitra-ram/900/400.jpg" alt="विश्वामित्र और राम" class="story-image">
+    <p class="story-image-caption">महर्षि विश्वामित्र राम-लक्ष्मण को अपने साथ ले जाते हैं</p>
+
+    <div class="story-text">
+        <p>एक दिन <span class="highlight">महर्षि विश्वामित्र</span> अयोध्या आए और दशरथ से बोले — "महाराज, राक्षस मेरे यज्ञ में बाधा डाल रहे हैं। कृपया राम और लक्ष्मण को मेरे साथ भेज दीजिए।"</p>
+        
+        <p>दशरथ चिंतित हुए — बालक अभी छोटे हैं! लेकिन गुरु वसिष्ठ ने समझाया कि राम कोई साधारण बालक नहीं हैं। अंततः राम और लक्ष्मण विश्वामित्र के साथ गए।</p>
+        
+        <p>रास्ते में राम ने <span class="highlight">ताड़का</span> नाम की राक्षसी को मारा, फिर <span class="highlight">सुबाहु</span> और <span class="highlight">मारीच</span> नामक राक्षसों का वध किया। विश्वामित्र ने राम को कई दिव्य अस्त्र-शस्त्र और मंत्र दिए।</p>
+
+        <p>इसके बाद विश्वामित्र ने राम-लक्ष्मण को <span class="highlight">मिथिला</span> (जनकपुर) ले जाकर राजा जनक के दरबार में ले गए। वहाँ एक शिव का धनुष था जिसे कोई उठा नहीं सकता था।</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/sita-swayamvar/900/400.jpg" alt="सीता स्वयंवर" class="story-image">
+    <p class="story-image-caption">सीता जी का स्वयंवर — राम शिव धनुष को तोड़ते हुए</p>
+
+    <div class="story-text">
+        <p><span class="highlight">राजा जनक</span> ने घोषणा की थी — "जो शिव का यह धनुष उठा लेगा और इसकी प्रत्यंचा ( डोरी) चढ़ा देगा, उसे मेरी पुत्री <span class="highlight">सीता</span> मिलेगी।"</p>
+        
+        <p>कई राजा-राजकुमार आए, परंतु कोई धनुष भी नहीं हिला सका। राम ने जब धनुष उठाया तो वह टूट गया! यह देखकर जनक खुश हुए और सीता-राम का विवाह तय हुआ।</p>
+        
+        <div class="example-box">
+            <div class="example-title"><i class="fas fa-book-open"></i> सीख का उदाहरण</div>
+            <ul>
+                <li>जब धनुष टूटा तो परशुराम क्रोधित हुए — लेकिन राम ने शांति से उन्हें समझाया।</li>
+                <li><strong>सीख:</strong> क्रोध को शांति से हल करना चाहिए, तर्क और विनम्रता से बड़े से बड़ा विवाद सुलझ सकता है।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="moral-box">
+        <h4><i class="fas fa-heart"></i> बालकांड की सीख</h4>
+        <ul>
+            <li>माता-पिता की सेवा और गुरु के आदेश का पालन सबसे बड़ा धर्म है</li>
+            <li>बल का उपयोग केवल धर्म के लिए करना चाहिए</li>
+            <li>विनम्रता सबसे बड़ा आभूषण है — राम सबसे बड़े होकर भी विनम्र थे</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===== अयोध्याकांड ===== -->
+<section class="kand-section kand-2" id="ayodhyakand">
+    <div class="kand-header">
+        <div class="kand-number">२</div>
+        <h2>अयोध्याकांड</h2>
+        <p>राम का वनवास — कैकेयी की माँग और राम की स्वीकृति</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/ram-coronation/900/400.jpg" alt="राम का राज्याभिषेक" class="story-image">
+    <p class="story-image-caption">दशरथ ने राम के राज्याभिषेक की तैयारी की — लेकिन मंत्री मंथरा ने सब बिगाड़ दिया</p>
+
+    <div class="story-text">
+        <p>राम-सीता के विवाह के बाद, दशरथ ने तय किया कि अब <span class="highlight">राम को युवराज</span> बनाया जाए। पूरी अयोध्या खुशी से झूम उठी। सभी लोग राम के राज्याभिषेक की तैयारी में जुट गए।</p>
+        
+        <p>लेकिन यहाँ <span class="highlight">मंथरा</span> (कैकेयी की दासी) ने विष घोल दिया। उसने कैकेयी को भड़काया — "अगर राम राजा बन गए तो तुम्हारा बेटा भरत कुछ नहीं पाएगा! तुम्हें अभी दशरथ से वचन ले लेना चाहिए।"</p>
+        
+        <p>दरअसल, पहले कैकेयी ने दशरथ की जान बचाई थी और दशरथ ने उसे <span class="highlight">2 वरदान</span> दिए थे। कैकेयी ने अब उन वरदानों का इस्तेमाल किया:</p>
+
+        <div class="example-box">
+            <div class="example-title"><i class="fas fa-exclamation-triangle"></i> कैकेयी की दो माँगें</div>
+            <ul>
+                <li><strong>पहला वरदान:</strong> राम को 14 वर्ष के लिए वनवास भेजो</li>
+                <li><strong>दूसरा वरदान:</strong> मेरे बेटे भरत को युवराज बनाओ</li>
+            </ul>
+        </div>
+    </div>
+
+    <img src="https://picsum.photos/seed/ram-vanvaas/900/400.jpg" alt="राम वनवास के लिए तैयार" class="story-image">
+    <p class="story-image-caption">राम ने बिना कोई शिकायत किए वनवास स्वीकार किया</p>
+
+    <div class="story-text">
+        <p>यह सुनकर दशरथ बेहोश हो गए। पूरा महल रोने लगा। लेकिन <span class="highlight">राम ने एक शब्द भी नहीं कहा</span>। उन्होंने शांति से कहा — "पिताजी, आपका वचन सबसे बड़ा धर्म है। मैं वन जा रहा हूँ।"</p>
+        
+        <p><span class="highlight">सीता</span> ने कहा — "जहाँ राम, वहीं मैं।" और <span class="highlight">लक्ष्मण</span> ने कहा — "भैया, आपके बिना मैं एक पल भी नहीं रह सकता।" तीनों वन की ओर चल दिए।</p>
+
+        <div class="shlok">
+            "राम ने सिखाया कि पिता का वचन तोड़ना सबसे बड़ा पाप है, चाहे उसमें कितना भी दुख क्यों न आए। यही मर्यादा है।"
+        </div>
+        
+        <p>इधर, <span class="highlight">भरत</span> जब अपने ननिहाल से लौटे और जाना कि माँ ने क्या किया, तो वे क्रोधित हुए। उन्होंने राम को वापस बुलाने के लिए वन गए। लेकिन राम ने कहा — "पिताजी का वचन नहीं तोड़ सकता।"</p>
+        
+        <p>भरत ने कहा — "तो मैं राम के चरण-पादुका (जूते) ले जाकर सिंहासन पर रखूँगा और 14 वर्ष तक उनके नाम से शासन करूँगा।" और ऐसा ही हुआ।</p>
+    </div>
+
+    <div class="example-box">
+        <div class="example-title"><i class="fas fa-scale-balanced"></i> आज की दुनिया में उदाहरण</div>
+        <ul>
+            <li>जब आपके माता-पिता कोई निर्णय लेते हैं जो आपको अच्छा न लगे, तो पहले उनकी बात समझने की कोशिश करें — राम की तरह, न कि मंथरा की तरह</li>
+            <li>भरत ने सत्ता नहीं चाही, उन्हें बड़े भाई का सम्मान चाहिए था — यह भाई-भाई के रिश्ते का सबसे अच्छा उदाहरण है</li>
+        </ul>
+    </div>
+
+    <div class="moral-box">
+        <h4><i class="fas fa-heart"></i> अयोध्याकांड की सीख</h4>
+        <ul>
+            <li>पिता का वचन कभी नहीं तोड़ना चाहिए</li>
+            <li>बुरी सलाह (मंथरा जैसी) से दूर रहना चाहिए</li>
+            <li>सत्ता से ज़्यादा बड़ा सम्मान और रिश्ते होते हैं — भरत ने यह सिखाया</li>
+            <li>कठिन समय में शांति बनाए रखना सबसे बड़ी ताकत है</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===== अरण्यकांड ===== -->
+<section class="kand-section kand-3" id="aranyakand">
+    <div class="kand-header">
+        <div class="kand-number">३</div>
+        <h2>अरण्यकांड</h2>
+        <p>वन में जीवन, सूर्पनखा और सीता हरण — कहानी का सबसे दुखद मोड़</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/forest-ram/900/400.jpg" alt="राम वन में" class="story-image">
+    <p class="story-image-caption">राम, सीता और लक्ष्मण चित्रकूट के सुंदर वन में रह रहे थे</p>
+
+    <div class="story-text">
+        <p>राम, सीता और लक्ष्मण <span class="highlight">चित्रकूट</span>, <span class="highlight">दंडकारण्य</span> और <span class="highlight">पंचवटी</span> जैसे सुंदर वनों में रहे। वहाँ कई मुनि-ऋषियों से भेंट हुई। राम ने राक्षसों से ऋषियों की रक्षा की।</p>
+        
+        <p>एक दिन <span class="highlight">सूर्पनखा</span> (रावण की बहन) वहाँ आई। उसने राम और लक्ष्मण दोनों से विवाह का प्रस्ताव रखा। लक्ष्मण ने उसकी नाक काट दी।</p>
+        
+        <div class="example-box">
+            <div class="example-title"><i class="fas fa-gavel"></i> लक्ष्मण ने नाक क्यों काटी?</div>
+            <ul>
+                <li>सूर्पनखा ने पहले राम से, फिर लक्ष्मण से शादी की बात कही — यह अनुचित था</li>
+                <li>उसने सीता को खा जाने की धमकी दी</li>
+                <li><strong>सीख:</strong> किसी की पत्नी के साथ बुरी नज़र रखना और धमकी देना — दोनों गलत हैं</li>
+            </ul>
+        </div>
+    </div>
+
+    <img src="https://picsum.photos/seed/golden-deer/900/400.jpg" alt="स्वर्ण मृग" class="story-image">
+    <p class="story-image-caption">मारीच ने स्वर्ण मृग का रूप लेकर सीता को भ्रमित किया</p>
+
+    <div class="story-text">
+        <p>नाक कटने के बाद, सूर्पनखा अपने भाई <span class="highlight">खर</span> और <span class="highlight">दूषण</span> के पास गई। राम ने दोनों का वध कर दिया। तब सूर्पनखा लंका गई और रावण से शिकायत की।</p>
+        
+        <p>रावण ने एक योजना बनाई। उसने <span class="highlight">मारीच</span> को स्वर्ण मृग (सुनहरा हिरण) का रूप लेने को कहा। सीता ने उस हिरण को देखा और राम से बोली — "इसे पकड़ो!" राम हिरण के पीछे गए।</p>
+        
+        <p>कुछ देर बाद, राम की आवाज़ आई — "लक्ष्मण! सहायता करो!" सीता ने लक्ष्मण को जाने के लिए कहा। लक्ष्मण ने कहा — "यह धोखा हो सकता है, मैं नहीं जाऊँगा।" लेकिन सीता ने बहुत कहा, तो लक्ष्मण एक रेखा खींचकर गए।</p>
+
+        <div class="shlok">
+            "लक्ष्मण ने लक्ष्मण-रेखा खींची और कहा — 'मैत्रे, इस रेखा से बाहर मत निकलना, यह तुम्हें सुरक्षित रखेगी।' लेकिन रावण ने इसका फायदा उठाया।"
+        </div>
+    </div>
+
+    <img src="https://picsum.photos/seed/ravana-sita/900/400.jpg" alt="रावण सीता हरण" class="story-image">
+    <p class="story-image-caption">रावण ने साधु का वेश बनाकर सीता को छल से ले गया</p>
+
+    <div class="story-text">
+        <p><span class="highlight">रावण</span> साधु के वेश में आया और भिक्षा माँगी। सीता ने लक्ष्मण-रेखा से बाहर निकलकर भिक्षा देने की कोशिश की। तभी रावण ने असली रूप दिखाया और सीता को <span class="highlight">पुष्पक विमान</span> में बैठाकर लंका ले गया।</p>
+        
+        <p>रास्ते में <span class="highlight">जटायु</span> (गिद्ध राज) ने रावण से लड़ाई की, लेकिन रावण ने उसे बुरी तरह घायल कर दिया। सीता ने अपने आभूषण नीचे गिराए — ताकि राम को पता चले।</p>
+        
+        <p>जब राम लौटे और सीता को नहीं देखा, तो वे व्याकुल हो गए। लक्ष्मण ने सब बताया। राम का दुख असीम था — वे चिल्लाते हुए वन में भटकने लगे।</p>
+    </div>
+
+    <div class="moral-box">
+        <h4><i class="fas fa-heart"></i> अरण्यकांड की सीख</h4>
+        <ul>
+            <li>लालच और मोह बहुत बड़ी कमज़ोरी है — स्वर्ण मृग ने सीता को भ्रमित किया</li>
+            <li>अकेले नहीं रहना चाहिए जब खतरा हो — लक्ष्मण की सलाह अनसुनी करना भारी पड़ा</li>
+            <li>बुरे लोग किसी भी रूप में आ सकते हैं — साधु के वेश में रावण आया था</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===== किष्किंधाकांड ===== -->
+<section class="kand-section kand-4" id="kishkindhakand">
+    <div class="kand-header">
+        <div class="kand-number">४</div>
+        <h2>किष्किंधाकांड</h2>
+        <p>हनुमान से मिलना, सुग्रीव की मदद और सेना का गठन</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/monkey-kingdom/900/400.jpg" alt="किष्किंधा" class="story-image">
+    <p class="story-image-caption">किष्किंधा — वानरों का राज्य, जहाँ राम ने सुग्रीव को मित्र बनाया</p>
+
+    <div class="story-text">
+        <p>सीता की खोज में राम-लक्ष्मण <span class="highlight">किष्किंधा</span> पहुँचे। वहाँ <span class="highlight">हनुमान जी</span> ने उन्हें देखा और साधु के वेश में उनसे मिलने गए। जब हनुमान ने अपनी असली पहचान बताई, तो राम ने कहा — "तुम्हारी बातों में इतनी मिठास है, तुम्हें तो हनुमान ही कहना चाहिए!"</p>
+        
+        <p>हनुमान जी ने राम को <span class="highlight">सुग्रीव</span> से मिलाया। सुग्रीव अपने भाई <span class="highlight">बाली</span> से हारकर भागा हुआ था। बाली ने सुग्रीव की पत्नी और राज्य दोनों छीन लिए थे।</p>
+        
+        <p>राम ने सुग्रीव से वचन लिया — "मैं तुम्हें बाली से जीता दूँगा, तुम मेरी सीता की खोज में मदद करो।" फिर राम ने एक बाण से बाली का वध किया और सुग्रीव को राज्य वापस दिलाया।</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/vanar-sena/900/400.jpg" alt="वानर सेना" class="story-image">
+    <p class="story-image-caption">सुग्रीव ने पूरी वानर सेना को चारों दिशाओं में भेजा</p>
+
+    <div class="story-text">
+        <p>राज्य पाने के बाद सुग्रीव भूल गया! वह राज-सुख में लीन हो गया। लक्ष्मण क्रोधित हुए और सुग्रीव को याद दिलाया। तब सुग्रीव ने <span class="highlight">वानर सेना</span> चारों दिशाओं में सीता की खोज के लिए भेजी:</p>
+    </div>
+
+    <div class="example-box">
+        <div class="example-title"><i class="fas fa-compass"></i> चारों दिशाओं में टीमें</div>
+        <ul>
+            <li><strong>पूर्व:</strong> तारा के पुत्र अंगद के नेतृत्व में (हनुमान भी साथ)</li>
+            <li><strong>पश्चिम:</strong> सुशेन के नेतृत्व में</li>
+            <li><strong>उत्तर:</strong> शतबली के नेतृत्व में</li>
+            <li><strong>दक्षिण:</strong> विनता के नेतृत्व में (नल-नील साथ)</li>
+        </ul>
+    </div>
+
+    <div class="fact-box">
+        <h4><i class="fas fa-info-circle"></i> राम ने बाली को तीर क्यों मारा?</h4>
+        <p>राम और बाली के बीच द्वंद्व युद्ध में राम ने पीछे से बाण मारा। बाली ने पूछा — "तुमने पीछे से क्यों मारा?" राम ने बताया — "तुमने अपने छोटे भाई की पत्नी छीनी, उसे निकाला — यह अधर्म है। मैं धर्म की रक्षा कर रहा हूँ।" यह बात सुनकर बाली ने भी राम को स्वीकार किया।</p>
+    </div>
+
+    <div class="moral-box">
+        <h4><i class="fas fa-heart"></i> किष्किंधाकांड की सीख</h4>
+        <ul>
+            <li>मित्रता में वचन निभाना सबसे ज़रूरी है — सुग्रीव ने शुरू में भूल गया, लेकिन बाद में सुधरा</li>
+            <li>अधर्म पर धर्म की जीत होती है — बाली ने गलत किया, इसलिए हारा</li>
+            <li>सही समय पर सच बोलना भी एक गुण है — लक्ष्मण ने सुग्रीव को याद दिलाया</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===== सुंदरकांड ===== -->
+<section class="kand-section kand-5" id="sundarkand">
+    <div class="kand-header">
+        <div class="kand-number">५</div>
+        <h2>सुंदरकांड</h2>
+        <p>हनुमान जी की लंका यात्रा — अकेले ही समुद्र पार कर गए</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/ocean-hanuman/900/400.jpg" alt="हनुमान समुद्र पार" class="story-image">
+    <p class="story-image-caption">हनुमान जी ने विशाल रूप धारण करके समुद्र को जम्प से पार किया</p>
+
+    <div class="story-text">
+        <p><span class="highlight">सुंदरकांड</span> रामायण का सबसे लोकप्रिय और दिव्य भाग है। इसमें हनुमान जी की वीरता, बुद्धिमानी और भक्ति का वर्णन है।</p>
+        
+        <p>जब सीता का कोई पता नहीं चल रहा था, तब <span class="highlight">सम्पाती</span> (गिद्ध) ने बताया कि उसने रावण को सीता को लेकर दक्षिण दिशा में जाते देखा है। लेकिन समुद्र कैसे पार करें? सभी निराश हो गए।</p>
+        
+        <p>तभी <span class="highlight">जामवंत</span> ने हनुमान जी को याद दिलाया — "तुम अपनी शक्ति भूल गए हो! तुम सूर्य को फल समझकर उड़ गए थे बचपन में।" हनुमान जी को अपनी शक्ति याद आई।</p>
+        
+        <div class="shlok">
+            "बल बुद्धि विद्या देहु मोहिं, हरहु कलेस विकार।<br>
+            जय हनुमान ज्ञान गुण सागर, जय कपीस तिहुँ लोक उजागर॥"
+        </div>
+    </div>
+
+    <img src="https://picsum.photos/seed/lanka-golden/900/400.jpg" alt="लंका नगरी" class="story-image">
+    <p class="story-image-caption">लंका — सोने की बनी हुई अद्भुत नगरी, रावण का राज्य</p>
+
+    <div class="story-text">
+        <p>हनुमान जी ने विशाल रूप धारण किया और <span class="highlight">महासागर</span> को एक छलाँग में पार कर लिया। लंका पहुँचकर उन्होंने छोटा रूप ले लिया और पूरी लंका की खोजबीन की।</p>
+        
+        <p>उन्होंने <span class="highlight">अशोक वाटिका</span> में सीता जी को देखा — वे रावण के डर से एक वृक्ष के नीचे बैठी थीं, रावण की राखी हाथ में थी। हनुमान जी ने ऊपर से राम का संदेश सुनाया और राम की अंगूठी दिखाई।</p>
+        
+        <p>सीता ने कहा — "तुम्हारी बातों से राम के दर्शन हो गए।" फिर हनुमान जी ने कहा — "अगर आप मेरी कोई सेवा कर सकें तो बताइए, मैं आपको उठाकर राम के पास ले जा सकता हूँ।" लेकिन सीता ने मना किया — "राम स्वयं आएँगे।"</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/hanuman-fire/900/400.jpg" alt="हनुमान लंका दहन" class="story-image">
+    <p class="story-image-caption">हनुमान जी ने अपनी पूँछ से पूरी लंका में आग लगा दी</p>
+
+    <div class="story-text">
+        <p>लौटते समय हनुमान जी ने सोचा — रावण को अपनी ताकत दिखानी चाहिए। उन्होंने <span class="highlight">अशोक वाटिका</span> उजाड़ दी और रावण के पुत्र <span class="highlight">अक्षयकुमार</span> का वध कर दिया।</p>
+        
+        <p>रावण ने हनुमान को पकड़वाया और उनकी पूँछ में आग लगवा दी। लेकिन हनुमान जी ने अपनी पूँछ को बड़ा करके <span class="highlight">पूरी लंका में आग लगा दी</span>। फिर वे समुद्र कूदकर वापस राम के पास गए और बोले — <span class="highlight">"देखा भैया लंका!"</span></p>
+        
+        <div class="example-box">
+            <div class="example-title"><i class="fas fa-fire"></i> हनुमान जी की बुद्धिमानी के उदाहरण</div>
+            <ul>
+                <li>लंका में प्रवेश करने से पहले रात इंतज़ार की — सही समय का चुनाव</li>
+                <li>रावण के सामने राम के दूत के रूप में गए — डर नहीं, सम्मान से</li>
+                <li>सीता को ज़बरदस्ती नहीं उठाया — उनकी मर्ज़ी का सम्मान किया</li>
+                <li>लंका जलाकर रावण को संदेश दिया — "राम आ रहे हैं, तैयार रहो!"</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="moral-box">
+        <h4><i class="fas fa-heart"></i> सुंदरकांड की सीख</h4>
+        <ul>
+            <li>अपनी शक्ति को भूलना नहीं चाहिए — हनुमान ने जामवंत की याद दिलाने पर अपनी ताकत पहचानी</li>
+            <li>कठिनाई में हिम्मत नहीं हारनी चाहिए — अकेले भी समुद्र पार कर लिया</li>
+            <li>बुद्धि और बल दोनों का साथ उपयोग करना चाहिए</li>
+            <li>सुंदरकांड का पाठ कठिन समय में शांति देता है — यह विजय का प्रतीक है</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===== युद्धकांड ===== -->
+<section class="kand-section kand-6" id="yuddhakand">
+    <div class="kand-header">
+        <div class="kand-number">६</div>
+        <h2>युद्धकांड</h2>
+        <p>राम-रावण युद्ध — धर्म और अधर्म का महासंग्राम</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/ram-setu-bridge/900/400.jpg" alt="राम सेतु" class="story-image">
+    <p class="story-image-caption">वानर सेना ने समुद्र पर पत्थरों से पुल बनाया — यही 'राम सेतु' है</p>
+
+    <div class="story-text">
+        <p>हनुमान जी की खबर सुनकर राम खुश हुए। अब समुद्र पार करने की बारी थी। <span class="highlight">समुद्र देवता</span> ने शरण माँगी, तो राम ने बाण चलाने लगे। समुद्र डर गया और बोला — "नल-नील वानरों को बुलाओ, वे पुल बनाएँगे।"</p>
+        
+        <p><span class="highlight">नल</span> और <span class="highlight">नील</span> ने वानर सेना के साथ मिलकर समुद्र पर <span class="highlight">पत्थरों का पुल</span> बनाया। कहते हैं हनुमान जी ने हर पत्थर पर "राम" लिखा, तभी वह तैर रहा था। पाँच दिन में पुल बन गया और पूरी सेना लंका पहुँच गई।</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/vibhishan-ram/900/400.jpg" alt="विभीषण राम के शरण में" class="story-image">
+    <p class="story-image-caption">विभीषण — रावण के छोटे भाई, जिन्होंने धर्म का साथ दिया</p>
+
+    <div class="story-text">
+        <p>रावण के छोटे भाई <span class="highlight">विभीषण</span> ने रावण को समझाया — "भैया, सीता को लौटा दो, राम बहुत शक्तिशाली हैं।" लेकिन रावण ने विभीषण को निकाल दिया। विभीषण राम के शरण में आए। राम ने उन्हें लंका का राजा घोषित किया — "युद्ध के बाद यह तुम्हारा होगा।"</p>
+        
+        <div class="example-box">
+            <div class="example-title"><i class="fas fa-users"></i> दोनों पक्षों की सेना</div>
+            <ul>
+                <li><strong>राम की सेना:</strong> वानरों की विशाल सेना, हनुमान, अंगद, नल, नील, जामवंत, सुग्रीव + लक्ष्मण</li>
+                <li><strong>रावण की सेना:</strong> कुम्भकर्ण, मेघनाद (इंद्रजीत), अहिरावण, प्रहस्त, महापारशव + लाखों राक्षस</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <h5>लक्ष्मण बेहोश</h5>
+            <p>मेघनाद (इंद्रजीत) ने शक्ति बाण से लक्ष्मण को बेहोश कर दिया। हनुमान जी संजीवनी बूटी लेकर आए और लक्ष्मण को जीवित किया।</p>
+        </div>
+        <div class="timeline-item">
+            <h5>कुम्भकर्ण का वध</h5>
+            <p>रावण के भाई कुम्भकर्ण को जगाया गया। उसने राम से लड़ाई की और वीरगति पाई। कहते हैं कुम्भकर्ण जानता था कि रावण गलत है, फिर भी भाई के कर्तव्य के लिए लड़ा।</p>
+        </div>
+        <div class="timeline-item">
+            <h5>मेघनाद (इंद्रजीत) का वध</h5>
+            <p>लक्ष्मण ने मेघनाद का वध किया। यह रावण सेना का सबसे बड़ा झटका था।</p>
+        </div>
+        <div class="timeline-item">
+            <h5>रावण का वध</h5>
+            <p>अंत में राम और रावण का भयंकर युद्ध हुआ। राम ने ब्रह्मास्त्र से रावण का वध किया।</p>
+        </div>
+    </div>
+
+    <img src="https://picsum.photos/seed/ram-ravana-fight/900/400.jpg" alt="राम बनाम रावण" class="story-image">
+    <p class="story-image-caption">राम और रावण के बीच अंतिम युद्ध — धर्म की अंतिम जीत</p>
+
+    <div class="story-text">
+        <p><span class="highlight">राम-रावण युद्ध</span> चलता रहा। रावण बार-बार मरता और उठता क्योंकि उसके पेट में अमृत था। तब <span class="highlight">विभीषण</span> ने राम को राज़ बताया — "भैया के पेट में अमृत है, उसके नाभि क्षेत्र पर प्रहार करो।" राम ने ऐसा ही किया और रावण का अंत हुआ।</p>
+        
+        <div class="shlok">
+            "रावण गिरते समय आसमान में दिव्य ज्योति चमकी — यह दिखाता है कि अधर्मी भी अंत में ईश्वर को प्राप्त होता है, अगर उसने सच्चे मन से जप किया हो।"
+        </div>
+
+        <p>रावण मर गया। <span class="highlight">विभीषण</span> को लंका का राजा बनाया गया। लेकिन सीता को लेकर एक और परीक्षा थी।</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/sita-agni/900/400.jpg" alt="सीता अग्निपरीक्षा" class="story-image">
+    <p class="story-image-caption">सीता जी ने अग्निपरीक्षा दी — और अग्नि ने उन्हें निर्दोष सिद्ध किया</p>
+
+    <div class="story-text">
+        <p>राम ने कहा — "सीता ने किसी के घर रहकर, मेरे बिना रहकर — लोग क्या कहेंगे?" यह सुनकर सीता को बहुत दुख हुआ। उन्होंने कहा — "अगर मैं निर्दोष हूँ तो अग्नि मुझे न जलाए।" और सीता ने <span class="highlight">अग्निपरीक्षा</span> दी।</p>
+        
+        <p>अग्नि ने सीता को नहीं जलाया। अग्निदेव ने स्वयं सीता को हाथ में उठाकर राम के सामने रखा और बोले — "यह सीता पवित्र है, कोई दोष नहीं।" राम ने सीता को गले लगाया।</p>
+        
+        <div class="example-box">
+            <div class="example-title"><i class="fas fa-comment-dots"></i> अग्निपरीक्षा पर विचार</div>
+            <ul>
+                <li>कुछ लोग कहते हैं — राम ने ऐसा क्यों कहा? लेकिन राम राजा थे, उन्हें प्रजा की नज़र का ध्यान रखना था</li>
+                <li>दूसरी ओर, सीता ने खुद अग्निपरीक्षा देने का निर्णय लिया — यह उनकी स्वतंत्र इच्छा थी</li>
+                <li><strong>आज का सबक:</strong> जब कोई आप पर बुरी नज़र रखे, तो सच्चाई अपना काम करती है — अग्निपरीक्षा की तरह</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="moral-box">
+        <h4><i class="fas fa-heart"></i> युद्धकांड की सीख</h4>
+        <ul>
+            <li>अहंकार का अंत हमेशा बुरा होता है — रावण ने सब कुछ खो दिया</li>
+            <li>सच्चाई और धर्म की जीत अंततः होती ही है</li>
+            <li>गलत काम करने वाले को अपने परिवार से भी विरोध मिल सकता है — विभीषण ने रावण का साथ छोड़ा</li>
+            <li>संजीवनी बूटी जैसी मदद कभी भी आ सकती है — हिम्मत न हारें</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===== उत्तरकांड ===== -->
+<section class="kand-section kand-7" id="uttarakand">
+    <div class="kand-header">
+        <div class="kand-number">७</div>
+        <h2>उत्तरकांड</h2>
+        <p>अयोध्या वापसी, दीपावली, रामराज्य और अंतिम परिवर्तन</p>
+    </div>
+
+    <img src="https://picsum.photos/seed/diwali-ayodhya/900/400.jpg" alt="दीपावली — अयोध्या" class="story-image">
+    <p class="story-image-caption">राम की वापसी पर अयोध्या वासियों ने दीपक जलाए — यही दीपावली का शुभारंभ है</p>
+
+    <div class="story-text">
+        <p>14 वर्ष का वनवास पूरा हो चुका था। <span class="highlight">पुष्पक विमान</span> में राम, सीता, लक्ष्मण, हनुमान और वानर सेना अयोध्या लौट रही थी। <span class="highlight">भरत</span> ने राम के चरण-पादुका को सिंहासन से उतारा और राम को गद्दी पर बिठाया।</p>
+        
+        <p>अयोध्या वासियों ने <span class="highlight">दीपक</span> जलाए — हर घर, हर गली, हर मोहल्ला रोशनी से जगमगा उठा। यही दिन <span class="highlight">दीपावली</span> के रूप में मनाया जाता है।</p>
+        
+        <div class="example-box">
+            <div class="example-title"><i class="fas fa-diagram-project"></i> दीपावली क्यों मनाते हैं?</div>
+            <ul>
+                <li>राम की अयोध्या वापसी की खुशी में</li>
+                <li>अंधकार (अधर्म) पर प्रकाश (धर्म) की जीत</li>
+                <li>आज भी लोग घर की सफाई करते हैं, दीपक जलाते हैं, मिठाई बाँटते हैं</li>
+                <li><strong>उदाहरण:</strong> जैसे अयोध्या ने राम का स्वागत किया, वैसे ही हम भी अपने घर में सकारात्मकता (रोशनी) लाते हैं</li>
+            </ul>
+        </div>
+    </div>
+
+    <img src="https://picsum.photos/seed/ram-rajya/900/400.jpg" alt="रामराज्य" class="story-image">
+    <p class="story-image-caption">रामराज्य — जहाँ कोई नहीं भूखा सोता, कोई नहीं डरता</p>
+
+    <div class="story-text">
+        <p><span class="highlight">रामराज्य</span> की स्थापना हुई। यह ऐसा राज्य था जहाँ:</p>
+        
+        <div class="example-box">
+            <div class="example-title"><i class="fas fa-crown"></i> रामराज्य की विशेषताएँ</div>
+            <ul>
+                <li>कोई भी व्यक्ति भूखा नहीं सोता था</li>
+                <li>किसी के घर में कोई रोग नहीं होता था</li>
+                <li>चोरी, डकैती, हिंसा — कुछ नहीं होता था</li>
+                <li>बारिश समय पर होती थी, फसलें अच्छी होती थीं</li>
+                <li>सभी धर्मों के लोग सुखी थे</li>
+                <li>राम जनता के सुख-दुख में साथ रहते थे</li>
+            </ul>
+        </div>
+
+        <p>रामराज्य का अर्थ है — <span class="highlight">एक ऐसा समाज जहाँ सबका कल्याण हो</span>। आज भी "रामराज्य" शब्द का उपयोग आदर्श शासन के लिए किया जाता है।</p>
+    </div>
+
+    <div class="story-text">
+        <p>लेकिन कहानी का अंत दुखद है। एक धोबी (नापित) ने सीता के चरित्र पर सवाल उठाए। राम ने राजधर्म के लिए <span class="highlight">सीता को वन में भेज दिया</span>। वहाँ सीता वाल्मीकि ऋषि के आश्रम में रहीं और <span class="highlight">लव-कुश</span> को जन्म दिया।</p>
+        
+        <p>लव-कुश बड़े होकर राम के दरबार में गए और वाल्मीकि रचित रामायण का गान किया। राम ने सीता को बुलाया और फिर से साबित करने को कहा। सीता ने कहा — "माँ धरती, अगर मैं निर्दोष हूँ तो मुझे गले लगा लो।" और <span class="highlight">धरती फट गई</span>, सीता धरती की गोद में समा गईं।</p>
+        
+        <div class="shlok">
+            "सीता ने कभी किसी पर शिकायत नहीं की। उन्होंने चुपचाप सब सहा — वनवास, अग्निपरीक्षा, और फिर से त्याग। यही स्त्री की सबसे बड़ी शक्ति है।"
+        </div>
+    </div>
+
+    <img src="https://picsum.photos/seed/ram-sarayu/900/400.jpg" alt="राम का सरयू तीर्थ" class="story-image">
+    <p class="story-image-caption">राम ने सरयू नदी में स्वेच्छा से अपना शरीर त्यागा</p>
+
+    <div class="story-text">
+        <p>सीता जाने के बाद राम ने अपने दोनों पुत्रों को राज्य सौंपा और <span class="highlight">सरयू नदी</span> में जल समाधि ले ली। राम विष्णु स्वरूप में वापस बैकुंठ चले गए। लक्ष्मण, भरत, शत्रुघ्न — सभी उनके साथ गए।</p>
+        
+        <p>इस प्रकार रामायण समाप्त होती है — <span class="highlight">जो शुरू हुई थी ॐ से, वह ॐ में ही समाप्त होती है</span>।</p>
+    </div>
+
+    <div class="moral-box">
+        <h4><i class="fas fa-heart"></i> उत्तरकांड की सीख</h4>
+        <ul>
+            <li>रामराज्य का आदर्श हमेशा याद रखना चाहिए — सबका कल्याण</li>
+            <li>जीवन में हमेशा सुख नहीं मिलता — राम जैसे परिपूर्ण व्यक्ति को भी दुख मिला</li>
+            <li>सच्चाई और त्याग अंत में विजय पाते हैं — सीता ने धरती में समाकर अपनी पवित्रता सिद्ध की</li>
+            <li>हर कहानी का अंत होता है — लेकिन उनके संदेश अमर रहते हैं</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===== रामायण की कुल सीख ===== -->
+<section class="kand-section visible" style="margin-top:40px;">
+    <div class="story-text" style="background: linear-gradient(135deg, #FFF8EC, #FFF3E0); border: 2px solid var(--gold);">
+        <h2 style="font-family:'Yatra One',cursive; text-align:center; color:var(--deep-red); font-size:28px; margin-bottom:20px;">
+            रामायण से जीवन की 10 बड़ी सीखें
+        </h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h5>1. पिता-माता का सम्मान</h5>
+                <p>राम ने पिता के वचन के लिए सिंहासन छोड़ दिया — आज भी माता-पिता की आज्ञा सबसे ऊपर होनी चाहिए</p>
+            </div>
+            <div class="timeline-item">
+                <h5>2. भाई-प्रेम</h5>
+                <p>लक्ष्मण ने 14 वर्ष वन में राम की सेवा की, भरत ने सिंहासन नहीं लिया — भाई-बहन का रिश्ता सबसे पवित्र</p>
+            </div>
+            <div class="timeline-item">
+                <h5>3. पत्नी का सम्मान</h5>
+                <p>राम ने हमेशा सीता का सम्मान किया — विवाह में सम्मान और विश्वास सबसे ज़रूरी</p>
+            </div>
+            <div class="timeline-item">
+                <h5>4. बुरी सलाह से दूर रहें</h5>
+                <p>मंथरा ने एक बात से सब बिगाड़ दिया — गलत लोगों की सलाह न लें</p>
+            </div>
+            <div class="timeline-item">
+                <h5>5. अहंकार का अंत बुरा होता है</h5>
+                <p>रावण सब कुछ होकर भी नष्ट हो गया — घमंड हमेशा गिराता है</p>
+            </div>
+            <div class="timeline-item">
+                <h5>6. सच्ची मित्रता</h5>
+                <p>हनुमान जी ने अपनी जान की बाज़ी लगा दी — सच्चे दोस्त कभी नहीं छोड़ते</p>
+            </div>
+            <div class="timeline-item">
+                <h5>7. धर्म का पालन</h5>
+                <p>राम ने हर पल धर्म को पहले रखा — चाहे सुख हो या दुख</p>
+            </div>
+            <div class="timeline-item">
+                <h5>8. कठिनाई में हिम्मत</h5>
+                <p>हनुमान ने अकेले समुद्र पार किया — मुश्किलों में भी हिम्मत न हारें</p>
+            </div>
+            <div class="timeline-item">
+                <h5>9. क्षमा करना</h5>
+                <p>राम ने विभीषण को क्षमा कर लंका दी — दुश्मन भी अगर सुधरे तो माफ़ करें</p>
+            </div>
+            <div class="timeline-item">
+                <h5>10. अंत में सच्चाई जीतती है</h5>
+                <p>चाहे कितनी भी परेशानियाँ आएँ, सत्य की जीत अंततः होती है</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== रामायण के 7 कांड — सारांश तालिका ===== -->
+<section class="kand-section visible">
+    <div class="story-text">
+        <h2 style="font-family:'Yatra One',cursive; text-align:center; color:var(--deep-red); font-size:26px; margin-bottom:20px;">
+            7 कांड — एक नज़र में
+        </h2>
+        <table style="width:100%; border-collapse:collapse; font-size:15px;">
+            <thead>
+                <tr style="background:var(--deep-red); color:#fff;">
+                    <th style="padding:12px; text-align:left; border-radius:8px 0 0 0;">कांड</th>
+                    <th style="padding:12px; text-align:left;">मुख्य घटना</th>
+                    <th style="padding:12px; text-align:left; border-radius:0 8px 0 0;">कुंजी सीख</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background:#f9f5ef;">
+                    <td style="padding:10px; font-weight:700; color:var(--green-forest);">बालकांड</td>
+                    <td style="padding:10px;">राम का जन्म, विश्वामित्र के साथ यात्रा, सीता स्वयंवर</td>
+                    <td style="padding:10px;">गुरु की सेवा, विनम्रता</td>
+                </tr>
+                <tr>
+                    <td style="padding:10px; font-weight:700; color:var(--deep-red);">अयोध्याकांड</td>
+                    <td style="padding:10px;">राम का वनवास, भरत की भक्ति, चरण-पादुका</td>
+                    <td style="padding:10px;">पिता का वचन, त्याग</td>
+                </tr>
+                <tr style="background:#f9f5ef;">
+                    <td style="padding:10px; font-weight:700; color:var(--sky-blue);">अरण्यकांड</td>
+                    <td style="padding:10px;">सूर्पनखा, खर-दूषण वध, स्वर्ण मृग, सीता हरण</td>
+                    <td style="padding:10px;">लालच से बचें, सतर्क रहें</td>
+                </tr>
+                <tr>
+                    <td style="padding:10px; font-weight:700; color:#6C3483;">किष्किंधाकांड</td>
+                    <td style="padding:10px;">हनुमान मिलाप, सुग्रीव-बाली युद्ध, वानर सेना भेजी</td>
+                    <td style="padding:10px;">मित्रता का निभाना</td>
+                </tr>
+                <tr style="background:#f9f5ef;">
+                    <td style="padding:10px; font-weight:700; color:#B7950B;">सुंदरकांड</td>
+                    <td style="padding:10px;">हनुमान की लंका यात्रा, सीता मिलाप, लंका दहन</td>
+                    <td style="padding:10px;">हिम्मत, बुद्धि, भक्ति</td>
+                </tr>
+                <tr>
+                    <td style="padding:10px; font-weight:700; color:#E74C3C;">युद्धकांड</td>
+                    <td style="padding:10px;">राम सेतु, राम-रावण युद्ध, अग्निपरीक्षा</td>
+                    <td style="padding:10px;">धर्म की जीत, सच्चाई</td>
+                </tr>
+                <tr style="background:#f9f5ef;">
+                    <td style="padding:10px; font-weight:700; color:#2E86C1;">उत्तरकांड</td>
+                    <td style="padding:10px;">दीपावली, रामराज्य, सीता त्याग, जल समाधि</td>
+                    <td style="padding:10px;">आदर्श शासन, स्वीकार्यता</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+</div><!-- .content -->
+
+<!-- ===== फुटर ===== -->
+<footer class="footer">
+    <div class="footer-om">ॐ</div>
+    <h3>इति श्री रामायण समाप्तम्</h3>
+    <p>रामायण सिर्फ एक कहानी नहीं है — यह जीवन जीने का तरीका सिखाती है। हर युग में राम का संदेश उतना ही प्रासंगिक रहेगा।</p>
+    <div class="shlok-final">
+        "विनाशकाले विपरीत बुद्धि — जब बर्बादी का समय आता है, तब बुद्धि उल्टी हो जाती है। इसलिए सदा सच्चाई और धर्म का मार्ग अपनाएँ।"
+    </div>
+    <p style="margin-top:20px; font-size:12px; opacity:0.5;">यह सामग्री शैक्षिक उद्देश्य के लिए है | रामायण का मूल ग्रंथ वाल्मीकि ऋषि द्वारा रचित है</p>
+</footer>
+
+<script>
+    // ===== स्क्रॉल एनिमेशन — IntersectionObserver =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.kand-section').forEach(section => {
+        observer.observe(section);
+    });
+
+    // ===== नेविगेशन — एक्टिव सेक्शन हाइलाइट =====
+    const navLinks = document.querySelectorAll('.top-nav a');
+    const sections = document.querySelectorAll('.kand-section[id]');
+
+    const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => link.classList.remove('active'));
+                const activeLink = document.querySelector(`.top-nav a[href="#${entry.target.id}"]`);
+                if (activeLink) activeLink.classList.add('active');
+            }
+        });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => navObserver.observe(section));
+
+    // ===== स्मूथ स्क्रॉल =====
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+                const navHeight = document.querySelector('.top-nav').offsetHeight;
+                const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 10;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // ===== कवर पेज क्लिक से नीचे स्क्रॉल =====
+    document.querySelector('.cover-scroll').addEventListener('click', () => {
+        const firstSection = document.querySelector('.content');
+        if (firstSection) {
+            window.scrollTo({ top: firstSection.offsetTop - 60, behavior: 'smooth' });
+        }
+    });
+</script>
+
+</body>
+</html>
